@@ -1,9 +1,12 @@
 # Gerenciador de Tarefas — Calendário
 
 Aplicativo web para organizar tarefas em um **calendário mensal completo**, com
-prioridades, categorias recorrências, busca e visão de agenda. Cada usuário tem
+prioridades, categorias, recorrências, busca e visão de agenda. Cada usuário tem
 **conta própria com login**, e os dados ficam salvos em um **banco de dados** —
 acessíveis de qualquer dispositivo onde você entrar.
+
+🔗 **Em produção:** <https://gerenciador-de-tarefas-two-pink.vercel.app>
+(Vercel + Postgres no Supabase)
 
 ## Recursos
 
@@ -26,8 +29,9 @@ acessíveis de qualquer dispositivo onde você entrar.
 
 - [Next.js 15](https://nextjs.org/) (App Router) + React 19 — TypeScript
 - Tailwind CSS · lucide-react (ícones)
-- **Prisma + SQLite** (banco de dados)
+- **Prisma** + **Postgres** (Supabase em produção; SQLite também funciona local)
 - **bcryptjs** (hash de senha) + **jose** (sessão JWT em cookie httpOnly)
+- Deploy na **Vercel**
 
 ## Como rodar
 

@@ -30,3 +30,7 @@ next-env.d.ts
 # prisma / banco local
 /prisma/*.db
 /prisma/*.db-journal
+
+# vercel
+/.vercel
+.vercel
