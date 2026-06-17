@@ -1,0 +1,62 @@
+// Gerenciador de Tarefas — modelo de dados
+//
+// Multi-usuário: cada User tem suas próprias Categorias e Tarefas.
+// O SQLite não suporta `enum`; prioridade é String ("baixa"|"media"|"alta").
+// A data da tarefa é guardada como String "YYYY-MM-DD" (chave de dia),
+// evitando problemas de fuso horário — igual ao restante do app.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String     @id @default(cuid())
+  name         String
+  email        String     @unique
+  passwordHash String
+  createdAt    DateTime   @default(now())
+
+  categories Category[]
+  tasks      Task[]
+}
+
+model Category {
+  id        String   @id @default(cuid())
+  name      String
+  color     String
+  createdAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+
+  tasks Task[]
+
+  @@index([userId])
+}
+
+model Task {
+  id          String   @id @default(cuid())
+  title       String
+  description String   @default("")
+  date        String // "YYYY-MM-DD"
+  time        String   @default("") // "HH:mm" ou "" (dia inteiro)
+  priority    String   @default("media") // baixa | media | alta
+  completed   Boolean  @default(false)
+  seriesId    String? // liga ocorrências de uma mesma recorrência
+  createdAt   DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+
+  category   Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  categoryId String?
+
+  @@index([userId])
+  @@index([userId, date])
+  @@index([seriesId])
+}
